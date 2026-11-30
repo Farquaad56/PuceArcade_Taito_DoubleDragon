@@ -1,4 +1,4 @@
-﻿﻿# Importe tasks/board.json dans Hermes Kanban (board "doubledragon", profil rust-dev).
+﻿# Importe tasks/board.json dans Hermes Kanban (board "doubledragon", profil rust-dev).
 # Chaîne linéaire : chaque carte a pour parent(s) ses dépendances. Idempotent (clé pucearcade-doubledragon-<id>).
 param([string]$Root = "H:\__Emulator__\PuceArcade_Taito_DoubleDragon", [string]$Assignee = "rust-dev", [string]$BoardSlug = "doubledragon")
 $ErrorActionPreference = "Continue"

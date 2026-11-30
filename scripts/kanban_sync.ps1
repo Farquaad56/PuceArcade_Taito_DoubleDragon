@@ -1,4 +1,4 @@
-﻿﻿# Met à jour le board Hermes après une révision des cartes, SANS dupliquer (reprise du script CPS1) :
+﻿# Met à jour le board Hermes après une révision des cartes, SANS dupliquer (reprise du script CPS1) :
 # create (même clé d'idempotence) rend l'id existant ou crée les nouvelles cartes ; edit remplace titre et corps à partir de -From ;
 # link ajoute les dépendances manquantes.
 param([string]$Root = "H:\__Emulator__\PuceArcade_Taito_DoubleDragon", [string]$Assignee = "rust-dev", [string]$BoardSlug = "doubledragon",

@@ -1,4 +1,4 @@
-﻿﻿# Génère les captures de référence avec MAME.
+﻿# Génère les captures de référence avec MAME.
 # Exemple : powershell tools/mame_golden.ps1 -Game ddragon -Frames 120,600,1500,3000 -Out tests-data/golden/ddragon
 param(
   [Parameter(Mandatory=$true)][string]$Game,
