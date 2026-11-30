@@ -1,0 +1,21 @@
+[package]
+name = "dd-core"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+dd-common = { path = "../dd-common" }
+dd-cart = { path = "../dd-cart" }
+dd-m6809 = { path = "../dd-m6809" }
+dd-hd6301 = { path = "../dd-hd6301" }
+dd-ym2151 = { path = "../dd-ym2151" }
+dd-msm5205 = { path = "../dd-msm5205" }
+dd-gfx = { path = "../dd-gfx" }
+dd-bus = { path = "../dd-bus" }
+serde = { workspace = true }
+bincode = { workspace = true }
+
+[dev-dependencies]
+dd-testkit = { path = "../dd-testkit" }
+png = "0.18"

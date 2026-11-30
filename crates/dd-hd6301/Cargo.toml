@@ -1,0 +1,8 @@
+[package]
+name = "dd-hd6301"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+serde = { workspace = true }

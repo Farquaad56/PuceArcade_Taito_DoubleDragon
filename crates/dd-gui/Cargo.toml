@@ -1,0 +1,20 @@
+[package]
+name = "dd-gui"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+dd-common = { path = "../dd-common" }
+dd-cart = { path = "../dd-cart" }
+dd-core = { path = "../dd-core" }
+puce-jamma = { workspace = true }
+puce-jamma-gui = { workspace = true }
+
+[lib]
+name = "dd_gui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dd-gui"
+path = "src/main.rs"

@@ -1,0 +1,495 @@
+[
+ {
+  "id": "T000",
+  "title": "T000 — Prise en main : gate verte, configuration, dépôt git",
+  "phase": "P0 Prise en main",
+  "deps": [],
+  "file": "tasks/T000.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T100",
+  "title": "T100 — dd-cart : sources de fichiers (dossier, zip, chaîne)",
+  "phase": "P1 Cartouche",
+  "deps": [
+   "T000"
+  ],
+  "file": "tasks/T100.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T101",
+  "title": "T101 — dd-cart : construction des régions et contrôle CRC",
+  "phase": "P1 Cartouche",
+  "deps": [
+   "T100"
+  ],
+  "file": "tasks/T101.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T102",
+  "title": "T102 — dd-cart : dd.toml et chargement d'un jeu complet",
+  "phase": "P1 Cartouche",
+  "deps": [
+   "T101"
+  ],
+  "file": "tasks/T102.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T200",
+  "title": "T200 — m6809 : cœur, reset, immédiat/direct/étendu, LD/ST 8 bits",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T102"
+  ],
+  "file": "tasks/T200.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T201",
+  "title": "T201 — m6809 : adressage indexé complet et LEA",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T200"
+  ],
+  "file": "tasks/T201.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T202",
+  "title": "T202 — m6809 : ALU 8 bits (ADD ADC SUB SBC CMP AND BIT EOR OR)",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T201"
+  ],
+  "file": "tasks/T202.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T203",
+  "title": "T203 — m6809 : lecture-modification-écriture et inhérents 8 bits",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T202"
+  ],
+  "file": "tasks/T203.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T204",
+  "title": "T204 — m6809 : instructions 16 bits (pages 1, 2 et 3)",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T203"
+  ],
+  "file": "tasks/T204.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T205",
+  "title": "T205 — m6809 : branchements courts et longs, JSR, BSR, RTS",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T204"
+  ],
+  "file": "tasks/T205.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T206",
+  "title": "T206 — m6809 : PSHS/PULS/PSHU/PULU, EXG, TFR",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T205"
+  ],
+  "file": "tasks/T206.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T207",
+  "title": "T207 — m6809 : interruptions, SWI, RTI, CWAI, SYNC",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T206"
+  ],
+  "file": "tasks/T207.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T208",
+  "title": "T208 — m6809 : balayage de tous les codes et programmes de contrôle",
+  "phase": "P2 CPU 6809",
+  "deps": [
+   "T207"
+  ],
+  "file": "tasks/T208.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T300",
+  "title": "T300 — hd6301 : cœur, reset, adressage, chargements et rangements",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T208"
+  ],
+  "file": "tasks/T300.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T301",
+  "title": "T301 — hd6301 : ALU 8 et 16 bits",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T300"
+  ],
+  "file": "tasks/T301.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T302",
+  "title": "T302 — hd6301 : opérations unaires, inhérentes et AIM/OIM/EIM/TIM",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T301"
+  ],
+  "file": "tasks/T302.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T303",
+  "title": "T303 — hd6301 : branchements, sauts, pile, interruptions, TRAP",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T302"
+  ],
+  "file": "tasks/T303.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T304",
+  "title": "T304 — hd6301 : balayage de tous les codes",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T303"
+  ],
+  "file": "tasks/T304.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T305",
+  "title": "T305 — hd6301 : mémoire interne, registres, port 6, Mcu",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T304"
+  ],
+  "file": "tasks/T305.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T306",
+  "title": "T306 — hd6301 : timer 1 (compteur, comparaison, interruptions)",
+  "phase": "P3 CPU HD63701",
+  "deps": [
+   "T305"
+  ],
+  "file": "tasks/T306.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T400",
+  "title": "T400 — dd-ym2151 : reprise du YM2151 validé du CPS1",
+  "phase": "P4 Puces son",
+  "deps": [
+   "T306"
+  ],
+  "file": "tasks/T400.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T401",
+  "title": "T401 — dd-msm5205 : décodage ADPCM",
+  "phase": "P4 Puces son",
+  "deps": [
+   "T400"
+  ],
+  "file": "tasks/T401.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T500",
+  "title": "T500 — dd-bus : bus principal, mémoire (RAM, vidéo, ROM en banque)",
+  "phase": "P5 Bus",
+  "deps": [
+   "T401"
+  ],
+  "file": "tasks/T500.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T501",
+  "title": "T501 — dd-bus : bus principal, entrées, bankswitch, défilement, acquittements",
+  "phase": "P5 Bus",
+  "deps": [
+   "T500"
+  ],
+  "file": "tasks/T501.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T502",
+  "title": "T502 — dd-bus : bus du MCU (RAM partagée et port 6)",
+  "phase": "P5 Bus",
+  "deps": [
+   "T501"
+  ],
+  "file": "tasks/T502.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T503",
+  "title": "T503 — dd-bus : lecteur ADPCM (commandes et événement VCK)",
+  "phase": "P5 Bus",
+  "deps": [
+   "T502"
+  ],
+  "file": "tasks/T503.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T504",
+  "title": "T504 — dd-bus : bus du CPU son avec YM2151",
+  "phase": "P5 Bus",
+  "deps": [
+   "T503"
+  ],
+  "file": "tasks/T504.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T600",
+  "title": "T600 — dd-gfx : décodage des tuiles, caractères et sprites",
+  "phase": "P6 Vidéo",
+  "deps": [
+   "T504"
+  ],
+  "file": "tasks/T600.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T601",
+  "title": "T601 — dd-gfx : palette, fond et premier plan (une ligne)",
+  "phase": "P6 Vidéo",
+  "deps": [
+   "T600"
+  ],
+  "file": "tasks/T601.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T602",
+  "title": "T602 — dd-gfx : sprites (une ligne)",
+  "phase": "P6 Vidéo",
+  "deps": [
+   "T601"
+  ],
+  "file": "tasks/T602.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T603",
+  "title": "T603 — dd-gfx : composition de ligne, masque de couches, écran retourné",
+  "phase": "P6 Vidéo",
+  "deps": [
+   "T602"
+  ],
+  "file": "tasks/T603.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T700",
+  "title": "T700 — dd-core : structure Machine, reset, jeu synthétique",
+  "phase": "P7 Machine",
+  "deps": [
+   "T603"
+  ],
+  "file": "tasks/T700.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T701",
+  "title": "T701 — dd-core : ordonnanceur des trois CPU",
+  "phase": "P7 Machine",
+  "deps": [
+   "T700"
+  ],
+  "file": "tasks/T701.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T702",
+  "title": "T702 — dd-core : événements de ligne, interruptions vidéo, run_frame",
+  "phase": "P7 Machine",
+  "deps": [
+   "T701"
+  ],
+  "file": "tasks/T702.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T703",
+  "title": "T703 — dd-core : son (YM2151, MSM5205, mixage)",
+  "phase": "P7 Machine",
+  "deps": [
+   "T702"
+  ],
+  "file": "tasks/T703.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T704",
+  "title": "T704 — dd-core : sauvegarde d'état et accès de débogage",
+  "phase": "P7 Machine",
+  "deps": [
+   "T703"
+  ],
+  "file": "tasks/T704.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T705",
+  "title": "T705 — dd-core : démarrage sur les vraies ROM et journal de diagnostic",
+  "phase": "P7 Machine",
+  "deps": [
+   "T704"
+  ],
+  "file": "tasks/T705.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T706",
+  "title": "T706 — dd-testkit : comparaison avec les captures MAME",
+  "phase": "P7 Machine",
+  "deps": [
+   "T705"
+  ],
+  "file": "tasks/T706.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T800",
+  "title": "T800 — dd-gui : entrées JAMMA et BoardInfo",
+  "phase": "P8 Frontal",
+  "deps": [
+   "T706"
+  ],
+  "file": "tasks/T800.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T801",
+  "title": "T801 — dd-gui : adaptateur JammaBoard",
+  "phase": "P8 Frontal",
+  "deps": [
+   "T800"
+  ],
+  "file": "tasks/T801.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T802",
+  "title": "T802 — dd-gui : catalogue (BoardDriver) et programme",
+  "phase": "P8 Frontal",
+  "deps": [
+   "T801"
+  ],
+  "file": "tasks/T802.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T803",
+  "title": "T803 — dd-gui : débogueur (BoardDebug)",
+  "phase": "P8 Frontal",
+  "deps": [
+   "T802"
+  ],
+  "file": "tasks/T803.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T900",
+  "title": "T900 — Précision : démonstration identique à MAME",
+  "phase": "P9 Finition",
+  "deps": [
+   "T803"
+  ],
+  "file": "tasks/T900.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T901",
+  "title": "T901 — Performances et contrôle du son",
+  "phase": "P9 Finition",
+  "deps": [
+   "T900"
+  ],
+  "file": "tasks/T901.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ },
+ {
+  "id": "T902",
+  "title": "T902 — Clones et écran retourné",
+  "phase": "P9 Finition",
+  "deps": [
+   "T901"
+  ],
+  "file": "tasks/T902.md",
+  "assignee": "rust-dev",
+  "status": "todo"
+ }
+]

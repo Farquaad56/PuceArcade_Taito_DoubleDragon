@@ -1,0 +1,4 @@
+ref/** linguist-vendored
+tools/** linguist-vendored
+crates/dd-cart/src/romsets_data.rs linguist-generated
+*.bin binary

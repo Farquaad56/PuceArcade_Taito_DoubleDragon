@@ -1,0 +1,12 @@
+# Configuration locale : copier en dd.toml.
+[paths]
+roms_dir = "X:/Mame_0287/roms"
+saves_dir = "saves"
+mame = "X:/Mame_0287/mame.exe"
+
+[system]
+game = "ddragon"
+allow_bad_crc = false
+
+# [dips]
+# ddragon = { dsw0 = 0xFF, dsw1 = 0xFF }

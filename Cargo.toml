@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE"
+
+[workspace.dependencies]
+puce-jamma = { git = "https://github.com/Farquaad56/PuceArcade_JammaGui_Crates", rev = "ebfd7825ad57095cb72ae21b2ee5b2dd68418c8d" }
+puce-jamma-gui = { git = "https://github.com/Farquaad56/PuceArcade_JammaGui_Crates", rev = "ebfd7825ad57095cb72ae21b2ee5b2dd68418c8d" }
+serde = { version = "1", features = ["derive"] }
+bincode = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = 1
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,9 @@
+[package]
+name = "dd-testkit"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+dd-common = { path = "../dd-common" }
+png = "0.18"

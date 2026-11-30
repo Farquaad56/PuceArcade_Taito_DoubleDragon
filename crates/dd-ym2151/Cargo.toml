@@ -1,0 +1,13 @@
+[package]
+name = "dd-ym2151"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+dd-common = { path = "../dd-common" }
+serde = { workspace = true, optional = true }
+
+[features]
+default = ["serde"]
+serde = ["dep:serde"]

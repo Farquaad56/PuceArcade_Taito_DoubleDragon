@@ -1,0 +1,13 @@
+[package]
+name = "dd-bus"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+dd-common = { path = "../dd-common" }
+dd-m6809 = { path = "../dd-m6809" }
+dd-hd6301 = { path = "../dd-hd6301" }
+dd-ym2151 = { path = "../dd-ym2151" }
+dd-msm5205 = { path = "../dd-msm5205" }
+serde = { workspace = true }

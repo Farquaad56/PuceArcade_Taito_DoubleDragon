@@ -1,0 +1,2 @@
+//! Décodage graphique et rendu ligne par ligne (cartes T600 à T603). spec: docs/spec/04-video.md
+#![forbid(unsafe_code)]
