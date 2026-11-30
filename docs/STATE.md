@@ -11,7 +11,10 @@
 - T101 : build_region implémentée (vérification taille, CRC, bornes ; allow_bad_crc ; set dans MissingFile).
 - T102 : dd.toml et chargement d'un jeu complet (config adaptée, load_game, rom_present). Gate verte.
 - T200 : cœur m6809 implémenté (reset, step, fetch, addressing imm/direct/étendu, LDA/LDB/STA/STB 8 bits). Tests MAME passés (11 opcodes × 25 cas = 275). Gate verte.
+- T201 : adressage indexé complet m6809 + LEA instructions. Tous modes implémentés (offset 5-bit, auto-inc/dec, B/R, A/R, n8,R, n16,R, D,R, PCR, indirect). Tests MAME passés (8 opcodes × 25 cas = 200). Gate verte.
 ## Piège
 - Aucun.
 ## Suite
-- T201 (m6809 indexé).
+- T202 (m6809 suivant).
+- T202 : ALU 8 bits m6809 implémentée (ADD ADC SUB SBC CMP AND BIT EOR OR, 72 opcodes). Tests MAME passés (72 × 25 = 1800 cas). Gate verte.
+- T203 (m6809 suivant).
