@@ -18,3 +18,4 @@
 - Aucun.
 ## Suite
 - T204 (m6809 suivant).
+- T204 : instructions 16 bits m6809 implémentées (ADDD, SUBD, CMPX/Y/D/U/S, LDX/Y/D/U/S, STX/Y/D/U/S). Tests MAME passés (63 opcodes × 25 cas = 1575). Gate verte.
