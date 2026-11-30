@@ -19,3 +19,4 @@
 ## Suite
 - T204 (m6809 suivant).
 - T204 : instructions 16 bits m6809 implémentées (ADDD, SUBD, CMPX/Y/D/U/S, LDX/Y/D/U/S, STX/Y/D/U/S). Tests MAME passés (63 opcodes × 25 cas = 1575). Gate verte.
+- T205 : branchements courts et longs m6809 implémentés (BRA-BLE, LBRA, LBSR, BSR, JSR direct/indexed/extended, RTS). condition() pour les 16 conditions de branchement. push/pull stack functions. Tests MAME passés (38 opcodes × 25 cas = 950). Gate verte.
