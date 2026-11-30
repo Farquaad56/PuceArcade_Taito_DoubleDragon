@@ -11,7 +11,9 @@ pub mod tables;
 mod addressing;
 mod alu;
 mod exec;
+mod ops16;
 mod ops8;
+mod rmw;
 
 #[cfg(test)]
 pub mod testutil;

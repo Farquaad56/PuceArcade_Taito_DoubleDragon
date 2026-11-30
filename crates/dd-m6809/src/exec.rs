@@ -85,6 +85,10 @@ pub fn step<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u32 {
     if page == 0 {
         if let Some(extra) = crate::ops8::try_op(c, bus, 0, actual_op) {
             cycles += extra;
+        } else if let Some(extra) = crate::rmw::try_op(c, bus, 0, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::ops16::try_op(c, bus, 0, actual_op) {
+            cycles += extra;
         } else {
             // Not handled by any module - treat as illegal
             if c.illegal.is_none() {
@@ -96,15 +100,20 @@ pub fn step<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u32 {
             return 2;
         }
     } else {
-        // Page 2/3 not implemented yet - treat as illegal
-        if c.illegal.is_none() {
-            let illegal_code = ((first_byte as u16) << 8) | (actual_op as u16);
-            c.illegal = Some(Illegal {
-                pc: pc_at_opcode,
-                opcode: illegal_code,
-            });
+        // Page 2/3 (0x10/0x11 prefix) - only ops16 handles these
+        if let Some(extra) = crate::ops16::try_op(c, bus, page, actual_op) {
+            cycles += extra;
+        } else {
+            // Not handled - treat as illegal (page 2/3 undefined opcodes)
+            if c.illegal.is_none() {
+                let illegal_code = ((first_byte as u16) << 8) | (actual_op as u16);
+                c.illegal = Some(Illegal {
+                    pc: pc_at_opcode,
+                    opcode: illegal_code,
+                });
+            }
+            return 2;
         }
-        return 2;
     }
 
     cycles

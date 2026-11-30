@@ -95,6 +95,66 @@ pub fn logic8(cc: &mut u8, r: u8) -> u8 {
     r
 }
 
+/// Addition 16 bits. Met à jour N Z V C (H inchangé). Retourne le résultat.
+pub fn add16(cc: &mut u8, a: u16, b: u16) -> u16 {
+    let r = (a as u32) + (b as u32);
+    *cc &= !(CC_N | CC_Z | CC_V | CC_C);
+    // N: bit 15 of result
+    if (r >> 15) & 1 != 0 {
+        *cc |= CC_N;
+    }
+    // Z: truncated result == 0
+    if (r as u16) == 0 {
+        *cc |= CC_Z;
+    }
+    // V: bit 15 of a ^ b ^ r ^ (r >> 1)
+    let v_expr = a ^ b ^ (r as u16) ^ ((r >> 1) as u16);
+    if v_expr & 0x8000 != 0 {
+        *cc |= CC_V;
+    }
+    // C: bit 16 of result
+    if (r >> 16) & 1 != 0 {
+        *cc |= CC_C;
+    }
+    r as u16
+}
+
+/// Soustraction 16 bits. Met à jour N Z V C (H inchangé). Retourne le résultat.
+pub fn sub16(cc: &mut u8, a: u16, b: u16) -> u16 {
+    let r = (a as u32).wrapping_sub(b as u32);
+    *cc &= !(CC_N | CC_Z | CC_V | CC_C);
+    // N: bit 15 of result
+    if (r >> 15) & 1 != 0 {
+        *cc |= CC_N;
+    }
+    // Z: truncated result == 0
+    if (r as u16) == 0 {
+        *cc |= CC_Z;
+    }
+    // V: bit 15 of a ^ b ^ r ^ (r >> 1)
+    let v_expr = a ^ b ^ (r as u16) ^ ((r >> 1) as u16);
+    if v_expr & 0x8000 != 0 {
+        *cc |= CC_V;
+    }
+    // C: bit 16 of result (borrow out)
+    if (r >> 16) & 1 != 0 {
+        *cc |= CC_C;
+    }
+    r as u16
+}
+
+/// Opération logique 16 bits. Met à jour N Z, efface V. Retourne le résultat.
+pub fn logic16(cc: &mut u8, r: u16) -> u16 {
+    *cc &= !(CC_N | CC_Z | CC_V);
+    if (r >> 15) & 1 != 0 {
+        *cc |= CC_N;
+    }
+    if r == 0 {
+        *cc |= CC_Z;
+    }
+    r
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
