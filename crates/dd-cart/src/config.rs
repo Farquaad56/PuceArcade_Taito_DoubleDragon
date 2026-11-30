@@ -131,6 +131,27 @@ mod tests {
         assert_eq!(config.game, "ddragon");
         assert!(!config.allow_bad_crc);
         assert!(config.dips.is_empty());
+        assert_eq!(
+            config.mame,
+            Some(PathBuf::from("X:/Mame_0287/mame.exe"))
+        );
+    }
+
+    #[test]
+    fn parse_dips_exact_values() {
+        let text = r#"
+[paths]
+roms_dir = "roms"
+
+[dips]
+ddragon = { dsw0 = 0x7F, dsw1 = 0xFB }
+"#;
+        let config = Config::parse(text).expect("dips doivent être valides");
+
+        assert_eq!(config.dips.len(), 1);
+        let dd_dips = &config.dips["ddragon"];
+        assert_eq!(dd_dips.dsw0, 0x7F);
+        assert_eq!(dd_dips.dsw1, 0xFB);
     }
 
     #[test]
