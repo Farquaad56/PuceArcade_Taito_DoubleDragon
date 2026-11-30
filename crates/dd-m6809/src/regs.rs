@@ -1,5 +1,6 @@
 //! État du CPU (sérialisable tel quel pour les sauvegardes d'état).
 
+use crate::exec;
 use serde::{Deserialize, Serialize};
 
 pub const CC_C: u8 = 0x01;
@@ -70,6 +71,16 @@ impl M6809 {
     }
     pub fn set_d(&mut self, v: u16) {
         [self.a, self.b] = v.to_be_bytes();
+    }
+
+    /// Reset : dp=0, cc |= I|F, nmi_armed=false, pc = mot en VEC_RESET.
+    pub fn reset<B: crate::Bus>(&mut self, bus: &mut B) {
+        exec::reset(self, bus);
+    }
+
+    /// Exécute une instruction (ou interruption/attente). Rend les cycles E.
+    pub fn step<B: crate::Bus>(&mut self, bus: &mut B) -> u32 {
+        exec::step(self, bus)
     }
 }
 

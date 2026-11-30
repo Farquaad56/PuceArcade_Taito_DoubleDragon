@@ -8,5 +8,13 @@ pub mod regs;
 #[rustfmt::skip]
 pub mod tables;
 
+mod addressing;
+mod alu;
+mod exec;
+mod ops8;
+
+#[cfg(test)]
+pub mod testutil;
+
 pub use bus::{Bus, Line};
 pub use regs::{Illegal, Wait, M6809};
