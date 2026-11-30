@@ -9,7 +9,9 @@
 - T000 : gate verte, squelette compile sur la machine hôte, dd.toml créé (non commité).
 - T100 : sources de fichiers implémentées (DirSource, ZipSource, ChainSource) avec nouvelle règle CRC spec 05.
 - T101 : build_region implémentée (vérification taille, CRC, bornes ; allow_bad_crc ; set dans MissingFile).
+- T102 : dd.toml et chargement d'un jeu complet (config adaptée, load_game, rom_present). Gate verte.
+- T200 : cœur m6809 implémenté (reset, step, fetch, addressing imm/direct/étendu, LDA/LDB/STA/STB 8 bits). Tests MAME passés (11 opcodes × 25 cas = 275). Gate verte.
 ## Piège
 - Aucun.
 ## Suite
-- T100.
+- T201 (m6809 indexé).
