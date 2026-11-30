@@ -21,3 +21,5 @@
 - T204 : instructions 16 bits m6809 implémentées (ADDD, SUBD, CMPX/Y/D/U/S, LDX/Y/D/U/S, STX/Y/D/U/S). Tests MAME passés (63 opcodes × 25 cas = 1575). Gate verte.
 - T205 : branchements courts et longs m6809 implémentés (BRA-BLE, LBRA, LBSR, BSR, JSR direct/indexed/extended, RTS). condition() pour les 16 conditions de branchement. push/pull stack functions. Tests MAME passés (38 opcodes × 25 cas = 950). Gate verte.
 - T206 : pile m6809 implémentée (PSHS/PULS/PSHU/PULU, EXG, TFR). push_regs/pull_regs avec masque de registre. Règles TFR vs EXG pour CC/DP. NMI armée par TFR vers S uniquement. Tests MAME passés (6 opcodes × 25 cas = 150). Gate verte.
+- T207 : interruptions m6809 implémentées (NMI/FIRQ/IRQ avec priorités, SWI/SWI2/SWI3, RTI, CWAI, SYNC). Tests MAME passés (4 opcodes × 25 cas = 100) + 15 tests unitaires. Gate verte.
+- T208 : balayage complet des 268 opcodes documentés m6809 (sweep.rs) + programme de contrôle somme 1..10 (programs.rs). Tous les opcodes passent avec cycles corrects, aucun code illégal signalé à tort. Métrique metrics/m6809.json écrite. Gate verte.
