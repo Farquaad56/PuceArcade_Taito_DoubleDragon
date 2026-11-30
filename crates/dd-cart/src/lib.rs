@@ -3,7 +3,10 @@
 //! Les cartes T1xx ajoutent leurs modules ci-dessous.
 #![forbid(unsafe_code)]
 
+pub mod config;
 pub mod dips;
+pub mod error;
 pub mod romset;
 #[rustfmt::skip]
 pub mod romsets_data;
+pub mod source;
