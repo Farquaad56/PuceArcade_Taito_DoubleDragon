@@ -6,6 +6,7 @@
 pub mod config;
 pub mod dips;
 pub mod error;
+pub mod game;
 pub mod regions;
 pub mod romset;
 #[rustfmt::skip]
