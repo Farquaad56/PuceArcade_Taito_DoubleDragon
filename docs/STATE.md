@@ -7,6 +7,7 @@
 - Amont : bancs CPU tirés de MAME (`tests-data/m6809`, `tests-data/hd6301`, `tests/common/`), intégrés aux cartes.
 ## Fait (suite)
 - T000 : gate verte, squelette compile sur la machine hôte, dd.toml créé (non commité).
+- T100 : sources de fichiers implémentées (DirSource, ZipSource, ChainSource) avec nouvelle règle CRC spec 05.
 ## Piège
 - Aucun.
 ## Suite
