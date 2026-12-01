@@ -30,3 +30,7 @@
 - T304 : balayage complet des 256 opcodes HD63701 (sweep.rs) — 232 définis passent avec cycles corrects et aucun trap, 24 codes non définis déclenchent bien un trap. Métrique metrics/hd6301.json écrite. Gate verte.
   Piège : JSR 9D/AD/BD = direct/indexé/étendu, JMP 6E/7E = indexé/étendu. Un try_op ne lit aucun opérande avant d'avoir reconnu le code (bug d'ops_unary).
   Corrigé aussi : CLI (retard seulement si I valait 1), Z de ROL et DAA avec retenue, fichiers de T205-T207 et T302 jamais commités. Après chaque commit : `git status` sans fichier source restant.
+- T305 : mémoire interne HD63701 implémentée (Internal + Mcu + View). RAM 256 octets, registres internes, port 6 avec DDR/P6 conformes à la spec, tracking unknown_regs. 7 tests unitaires passent. Gate verte.
+- T306 : Timer 1 HD63701 implémenté (crates/dd-hd6301/src/timer.rs). Compteur 16 bits avec OCR, drapeaux OCF/TOF, effacements séquentiels conformes à la spec (lecture TCSR puis écriture OCR pour OCF, lecture TCSR puis lecture CH pour TOF), interruptions OCI (0xFFF4) et TOI (0xFFF2). Tests unitaires timer + test intégration MCU avec boucle 20 FE. Gate verte.
+- T400 : YM2151 repris du CPS1 (copie cps-ym2151 -> dd-ym2151, renommage cps_common->dd_common). 66 tests verts (54 unit + 4 fuzz + 8 oracle), metrics/ym2151.json créée. Gate verte.
+- T401 : MSM5205 ADPCM implémenté (stepval, diff, clock, output). 7 tests unitaires passent avec les valeurs de référence exactes. Gate verte.
