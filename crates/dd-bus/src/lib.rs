@@ -2,6 +2,7 @@
 //! Interfaces GELÉES : `hw` (état partagé). Les cartes T500 à T504 ajoutent leurs modules ci-dessous.
 #![forbid(unsafe_code)]
 
+pub mod adpcm;
 pub mod hw;
 pub mod main_bus;
 pub mod main_io;
