@@ -7,8 +7,13 @@ pub mod addressing;
 pub mod alu;
 pub mod bus;
 pub mod exec;
+pub mod flow;
+pub mod interrupt;
 pub mod ops_alu;
+pub mod ops_bit;
+pub mod ops_inherent;
 pub mod ops_load;
+pub mod ops_unary;
 pub mod regs;
 #[rustfmt::skip]
 pub mod tables;

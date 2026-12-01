@@ -95,10 +95,10 @@ pub(crate) fn try_op<B: crate::Bus>(c: &mut Core, bus: &mut B, op: u8) -> bool {
             c.cc |= CC_C;
         }
         0x0E => {
-            // CLI: clear I (avec blocage IRQ si déjà clair)
-            let was_clear = (c.cc & CC_I) == 0;
+            // CLI: clear I (avec blocage IRQ pour l'instruction suivante si I valait 1)
+            let was_set = (c.cc & CC_I) != 0;
             c.cc &= !CC_I;
-            if was_clear {
+            if was_set {
                 c.irq_inhibit = true;
             }
         }
@@ -165,7 +165,7 @@ pub(crate) fn try_op<B: crate::Bus>(c: &mut Core, bus: &mut B, op: u8) -> bool {
             }
             let t = c.a as u16 + cf as u16;
             set_flags_nz(c, if (t & 0x80) != 0 { CC_N } else { 0 });
-            if t == 0 {
+            if t as u8 == 0 {
                 c.cc |= CC_Z;
             }
             // Keep carry from previous operation, add new carry

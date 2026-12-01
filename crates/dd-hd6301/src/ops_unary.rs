@@ -107,7 +107,7 @@ fn unary_a<B: crate::Bus>(c: &mut Core, _bus: &mut B, op: u8) -> bool {
             if (r & 0x80) != 0 {
                 c.cc |= CC_N;
             }
-            if r == 0 {
+            if r as u8 == 0 {
                 c.cc |= CC_Z;
             }
             if ((t ^ (r as u8)) & 0x80) != 0 {
@@ -230,7 +230,7 @@ fn unary_b<B: crate::Bus>(c: &mut Core, _bus: &mut B, op: u8) -> bool {
             if (r & 0x80) != 0 {
                 c.cc |= CC_N;
             }
-            if r == 0 {
+            if r as u8 == 0 {
                 c.cc |= CC_Z;
             }
             if ((t ^ (r as u8)) & 0x80) != 0 {
@@ -277,6 +277,10 @@ fn unary_b<B: crate::Bus>(c: &mut Core, _bus: &mut B, op: u8) -> bool {
 fn unary_mem<B: crate::Bus>(c: &mut Core, bus: &mut B, op: u8) -> bool {
     let mode = mode_of(op);
     let col = op & 0x0F;
+    // Colonnes d'une autre famille (JMP, AIM...) : ne consommer aucun opérande
+    if !matches!(col, 0x0 | 0x3 | 0x4 | 0x6..=0xA | 0xC | 0xD | 0xF) {
+        return false;
+    }
 
     // Lire l'adresse effective et la valeur mémoire
     let (addr, _extra) = ea(c, bus, mode, 1);
@@ -362,7 +366,7 @@ fn unary_mem<B: crate::Bus>(c: &mut Core, bus: &mut B, op: u8) -> bool {
             if (r & 0x80) != 0 {
                 c.cc |= CC_N;
             }
-            if r == 0 {
+            if r as u8 == 0 {
                 c.cc |= CC_Z;
             }
             if ((t ^ (r as u8)) & 0x80) != 0 {

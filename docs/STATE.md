@@ -26,3 +26,6 @@
 - T300 : cœur hd63701 implémenté (reset, step, fetch, adressage imm/direct/indexé/étendu, LDA/LDB/STA/STB, LDD/STD, LDX/STX, LDS/STS). Tests MAME passés (35 opcodes × 40 cas = 1400) + 9 tests unitaires. Gate verte.
 - T301 : ALU 8 et 16 bits hd63701 implémentée (SUB/CMP/SBC/AND/BIT/EOR/ADC/OR/ADD en 8 bits, SUBD/ADDD/CPX en 16 bits). Tests MAME passés (84 opcodes × 40 cas = 3360) + tests unitaires de drapeaux. Gate verte.
 - T302 : opérations unaires et inhérentes hd63701 implémentées (NEG COM LSR ROR ASR ASL ROL DEC INC TST CLR sur A/B/indexé/étendu, NOP LSRD ASLD TAP TPA INX DEX CLV SEV CLC SEC CLI SEI SBA CBA TAB TBA XGDX DAA ABA + undoc 0x12/0x13). Tests MAME passés (74 opcodes × 40 cas = 2960) + tests unitaires. Gate verte.
+- T303 (terminée par Claude après 2 échecs du codeur) : branchements, sauts, pile, interruptions, WAI/SLP, TRAP. Vecteurs 39 x 40 + tests/t_flow.rs. Gate verte.
+  Piège : JSR 9D/AD/BD = direct/indexé/étendu, JMP 6E/7E = indexé/étendu. Un try_op ne lit aucun opérande avant d'avoir reconnu le code (bug d'ops_unary).
+  Corrigé aussi : CLI (retard seulement si I valait 1), Z de ROL et DAA avec retenue, fichiers de T205-T207 et T302 jamais commités. Après chaque commit : `git status` sans fichier source restant.
