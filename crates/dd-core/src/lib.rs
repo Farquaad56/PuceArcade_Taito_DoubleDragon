@@ -2,8 +2,10 @@
 #![forbid(unsafe_code)]
 
 mod audio;
+pub mod debug;
 pub mod machine;
 mod sched;
+mod state;
 pub mod testutil;
 mod video_events;
 

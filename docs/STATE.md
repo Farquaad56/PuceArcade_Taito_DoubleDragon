@@ -48,3 +48,4 @@
 - T702 (terminée par Claude après 2 échecs du codeur) : line_event (rendu, VBLANK, NMI, FIRQ) dans video_events.rs, run_frame, frame_count. Gate verte.
   Piège : line_event reçoit (t / LINE) % LINES_PER_FRAME ; run_until traite aussi les événements <= end ; ne pas toucher au reset de dd-m6809 (I et F masqués).
 - T703 (terminée par Claude) : mix, rattrapage du YM (sound_catch_up avant chaque pas du CPU son, au VCK et en fin de trame), VCK. Gate verte.
+- T704 (terminée par Claude) : save_state/load_state (bincode, version+jeu+longueurs verifies), peek sans effet de bord, step_instruction; framebuffer sauve, audio et layer_mask non
