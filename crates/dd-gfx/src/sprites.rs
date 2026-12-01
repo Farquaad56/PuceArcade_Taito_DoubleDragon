@@ -185,11 +185,11 @@ pub fn sprite_line(gfx: &GfxSet, v: &LineView<'_>, y: usize, out: &mut [u32]) {
                         // Lecture du pen dans la tuile décodée
                         let code_idx = (tile.code % 4096) as usize;
                         let pen =
-                            gfx.tiles[code_idx * 256 + src_row as usize * 16 + src_col as usize];
+                            gfx.sprites[code_idx * 256 + src_row as usize * 16 + src_col as usize];
 
                         if pen != 0 {
                             // Index de palette : base sprites = 128
-                            let pal_idx = 128 + tile.color * 16 + (pen as usize);
+                            let pal_idx = 128 + (tile.color % 8) * 16 + (pen as usize);
                             *pixel = color(v, pal_idx);
                         }
                     }
@@ -349,10 +349,10 @@ mod tests {
 
         // Create a GfxSet with one non-zero pen at position (8,8) in tile 0
         let mut gfx = make_gfx();
-        gfx.tiles[8 * 16 + 8] = 1; // pen 1 at row 8, col 8
+        gfx.sprites[8 * 16 + 8] = 1; // pen 1 at row 8, col 8
 
         // Debug: verify the pen is set
-        assert_eq!(gfx.tiles[136], 1);
+        assert_eq!(gfx.sprites[136], 1);
 
         let mut out = vec![0u32; 256];
         sprite_line(&gfx, &v, 140, &mut out);
@@ -431,13 +431,39 @@ mod tests {
 
         // GfxSet with pen 1 in tile 0 and pen 2 in tile 1
         let mut gfx = make_gfx();
-        gfx.tiles[8 * 16 + 8] = 1; // tile 0: pen 1 at (8,8)
-        gfx.tiles[256 + 8 * 16 + 8] = 2; // tile 1: pen 2 at (8,8)
+        gfx.sprites[8 * 16 + 8] = 1; // tile 0: pen 1 at (8,8)
+        gfx.sprites[256 + 8 * 16 + 8] = 2; // tile 1: pen 2 at (8,8)
 
         let mut out = vec![0u32; 256];
         sprite_line(&gfx, &v, 140, &mut out);
 
         // At x=148, the second sprite (tile 1, pen 2) should have overwritten the first
         assert_ne!(out[148], 0);
+    }
+
+    /// La couleur de sprite (0..15) est prise modulo 8 : 8 donne la palette 0 (spec 04).
+    #[test]
+    fn couleur_de_sprite_modulo_8() {
+        let mut palette = vec![0u8; 512];
+        palette[129] = 0x0F; // palette sprites 0, pen 1 : rouge
+        let zeros = vec![0u8; 512];
+        let fg = vec![0u8; 2 * 32 * 32];
+        let mut sprite_ram = vec![0u8; 256];
+        sprite_ram[..5].copy_from_slice(&[100, 0x80, 0x80, 0, 100]); // couleur 8
+        let v = LineView {
+            palette: &palette,
+            palette_ext: &zeros,
+            fg_ram: &fg,
+            bg_ram: &fg,
+            sprite_ram: &sprite_ram,
+            scroll_x: 0,
+            scroll_y: 0,
+            flip_screen: false,
+        };
+        let mut gfx = make_gfx();
+        gfx.sprites[8 * 16 + 8] = 1;
+        let mut out = vec![0u32; 256];
+        sprite_line(&gfx, &v, 140, &mut out);
+        assert_eq!(out[148], 0x00FF_0000);
     }
 }

@@ -148,6 +148,7 @@ pub struct Machine {
     pub(crate) layer_mask: u32,
     /// État précédent de sub_reset pour détecter la transition vrai->faux (T701).
     pub(crate) prev_sub_reset: bool,
+    pub(crate) trace: crate::trace::Trace,
 }
 
 impl Machine {
@@ -172,6 +173,7 @@ impl Machine {
             audio: Vec::new(),
             layer_mask: dd_gfx::view::LAYER_ALL,
             prev_sub_reset: false,
+            trace: Default::default(),
         };
         m.reset();
         m

@@ -49,3 +49,4 @@
   Piège : line_event reçoit (t / LINE) % LINES_PER_FRAME ; run_until traite aussi les événements <= end ; ne pas toucher au reset de dd-m6809 (I et F masqués).
 - T703 (terminée par Claude) : mix, rattrapage du YM (sound_catch_up avant chaque pas du CPU son, au VCK et en fin de trame), VCK. Gate verte.
 - T704 (terminée par Claude) : save_state/load_state (bincode, version+jeu+longueurs verifies), peek sans effet de bord, step_instruction; framebuffer sauve, audio et layer_mask non
+- T705 (terminée par Claude) : trace 256 + boot.rs ROM reelle OK 1200 trames sans faute (27 couleurs). Corrige: NMI MCU sans front (sched set_nmi), sprites lisaient gfx.tiles au lieu de gfx.sprites, couleur sprite modulo 8. Piege: decor BG encore brouille (voir T706)

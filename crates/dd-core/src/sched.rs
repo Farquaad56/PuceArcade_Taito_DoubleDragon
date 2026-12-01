@@ -50,6 +50,7 @@ impl Machine {
                 m6809_set_line(&mut self.main, &mut main_bus, M6809Line::Firq, firq);
                 m6809_set_line(&mut self.main, &mut main_bus, M6809Line::Irq, irq);
 
+                self.trace.record(0, self.main.pc);
                 let cycles = self.main.step(&mut main_bus);
                 self.t_main += (cycles as u64) * clock::MAIN_CYCLE;
 
@@ -65,7 +66,7 @@ impl Machine {
                 }
             } else if t_sub <= t_sound {
                 // Étape du MCU
-                self.mcu.core.nmi_line = self.hw.sub_nmi;
+                self.mcu.core.set_nmi(self.hw.sub_nmi);
 
                 let mut sub_bus = SubBus { hw: &mut self.hw };
                 let mut view = McuView {
@@ -73,6 +74,7 @@ impl Machine {
                     rom: &self.game.sub,
                     ext: &mut sub_bus,
                 };
+                self.trace.record(1, self.mcu.core.pc);
                 let cycles = self.mcu.core.step(&mut view);
                 self.t_sub += (cycles as u64) * clock::SUB_CYCLE;
             } else {
@@ -86,6 +88,7 @@ impl Machine {
                 m6809_set_line(&mut self.sound, &mut sound_bus, M6809Line::Irq, irq);
                 m6809_set_line(&mut self.sound, &mut sound_bus, M6809Line::Firq, firq);
 
+                self.trace.record(2, self.sound.pc);
                 let cycles = self.sound.step(&mut sound_bus);
                 self.t_sound += (cycles as u64) * clock::SOUND_CYCLE;
             }

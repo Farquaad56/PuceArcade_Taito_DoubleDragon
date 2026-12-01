@@ -57,6 +57,28 @@ impl Machine {
         self.run_until(t + 1);
     }
 
+    /// Premier problème des CPU : instruction non documentée ou MCU en piège (diagnostic).
+    pub fn fault(&self) -> Option<String> {
+        if let Some(i) = self.main.illegal {
+            return Some(format!(
+                "principal : opcode {:04X} en {:04X}",
+                i.opcode, i.pc
+            ));
+        }
+        if let Some(i) = self.sound.illegal {
+            return Some(format!("son : opcode {:04X} en {:04X}", i.opcode, i.pc));
+        }
+        self.mcu
+            .core
+            .trapped
+            .map(|pc| format!("MCU : piège en {pc:04X}"))
+    }
+
+    /// Masque (bit n = registre n) des registres internes du MCU touchés sans être gérés.
+    pub fn mcu_unknown_regs(&self) -> u64 {
+        self.mcu.io.unknown_regs
+    }
+
     /// Masque des couches affichées (LAYER_BG, LAYER_SPRITES, LAYER_FG).
     pub fn set_layer_mask(&mut self, mask: u32) {
         self.layer_mask = mask;
