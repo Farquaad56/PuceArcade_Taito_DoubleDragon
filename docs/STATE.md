@@ -34,3 +34,4 @@
 - T306 : Timer 1 HD63701 implémenté (crates/dd-hd6301/src/timer.rs). Compteur 16 bits avec OCR, drapeaux OCF/TOF, effacements séquentiels conformes à la spec (lecture TCSR puis écriture OCR pour OCF, lecture TCSR puis lecture CH pour TOF), interruptions OCI (0xFFF4) et TOI (0xFFF2). Tests unitaires timer + test intégration MCU avec boucle 20 FE. Gate verte.
 - T400 : YM2151 repris du CPS1 (copie cps-ym2151 -> dd-ym2151, renommage cps_common->dd_common). 66 tests verts (54 unit + 4 fuzz + 8 oracle), metrics/ym2151.json créée. Gate verte.
 - T401 : MSM5205 ADPCM implémenté (stepval, diff, clock, output). 7 tests unitaires passent avec les valeurs de référence exactes. Gate verte.
+- T500 : MainBus implémenté dans crates/dd-bus/src/main_bus.rs. RAM, palette, fg_ram, sprite_ram, bg_ram, ROM fixe et en banque (banques 0..=7), zones non mappées. 10 tests unitaires passent avec les valeurs exactes de la spec. Gate verte.
