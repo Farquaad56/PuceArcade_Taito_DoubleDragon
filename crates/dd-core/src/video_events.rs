@@ -66,6 +66,9 @@ impl Machine {
         // Exécuter jusqu'à ce que la ligne 240 soit traitée
         self.run_until(end_tick);
 
+        // Rattraper le son à la fin de la frame pour les intervalles entre VCK et fin de frame
+        self.sound_catch_up(end_tick);
+
         // Incrémenter le compteur de frames
         self.frames += 1;
     }

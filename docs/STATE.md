@@ -47,3 +47,4 @@
 - T701 : ordonnanceur des trois CPU implémenté dans crates/dd-core/src/sched.rs. run_until(end) choisit le CPU en retard par horloge, gère les lignes d'interruption avant chaque étape, détecte la transition sub_reset 1->0 pour réinitialiser le MCU, et appelle line_event/vck_event au bon moment. 7 tests unitaires passent (exécution main/MCU/son, reset/halt MCU, déterminisme). Gate verte.
 - T702 (terminée par Claude après 2 échecs du codeur) : line_event (rendu, VBLANK, NMI, FIRQ) dans video_events.rs, run_frame, frame_count. Gate verte.
   Piège : line_event reçoit (t / LINE) % LINES_PER_FRAME ; run_until traite aussi les événements <= end ; ne pas toucher au reset de dd-m6809 (I et F masqués).
+- T703 (terminée par Claude) : mix, rattrapage du YM (sound_catch_up avant chaque pas du CPU son, au VCK et en fin de trame), VCK. Gate verte.

@@ -76,15 +76,8 @@ impl Machine {
                 let cycles = self.mcu.core.step(&mut view);
                 self.t_sub += (cycles as u64) * clock::SUB_CYCLE;
             } else {
-                // Étape du CPU son
-                let ym_clocks = clock::ym_clocks_at(self.t_sound);
-                self.snd.ym.advance_to(ym_clocks);
-                let samples = self.snd.ym.take_samples();
-                for s in samples {
-                    // Mixage stéréo -> mono (spec 03 §Mixage)
-                    let mixed = ((s[0] as f32 + s[1] as f32) * 0.5) / 32768.0;
-                    self.audio.push(mixed);
-                }
+                // Étape du CPU son : rattraper le son avant l'instruction
+                self.sound_catch_up(self.t_sound);
 
                 let irq = self.hw.sound_pending;
                 let firq = self.snd.ym.irq();
@@ -107,7 +100,4 @@ impl Machine {
             }
         }
     }
-
-    /// Événement VCK des MSM5205 (appelé par run_until). Vide pour l'instant (T703).
-    pub(crate) fn vck_event(&mut self, _t: clock::Tick) {}
 }
