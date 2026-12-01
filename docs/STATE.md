@@ -23,3 +23,5 @@
 - T206 : pile m6809 implémentée (PSHS/PULS/PSHU/PULU, EXG, TFR). push_regs/pull_regs avec masque de registre. Règles TFR vs EXG pour CC/DP. NMI armée par TFR vers S uniquement. Tests MAME passés (6 opcodes × 25 cas = 150). Gate verte.
 - T207 : interruptions m6809 implémentées (NMI/FIRQ/IRQ avec priorités, SWI/SWI2/SWI3, RTI, CWAI, SYNC). Tests MAME passés (4 opcodes × 25 cas = 100) + 15 tests unitaires. Gate verte.
 - T208 : balayage complet des 268 opcodes documentés m6809 (sweep.rs) + programme de contrôle somme 1..10 (programs.rs). Tous les opcodes passent avec cycles corrects, aucun code illégal signalé à tort. Métrique metrics/m6809.json écrite. Gate verte.
+- T300 : cœur hd63701 implémenté (reset, step, fetch, adressage imm/direct/indexé/étendu, LDA/LDB/STA/STB, LDD/STD, LDX/STX, LDS/STS). Tests MAME passés (35 opcodes × 40 cas = 1400) + 9 tests unitaires. Gate verte.
+- T301 : ALU 8 et 16 bits hd63701 implémentée (SUB/CMP/SBC/AND/BIT/EOR/ADC/OR/ADD en 8 bits, SUBD/ADDD/CPX en 16 bits). Tests MAME passés (84 opcodes × 40 cas = 3360) + tests unitaires de drapeaux. Gate verte.
