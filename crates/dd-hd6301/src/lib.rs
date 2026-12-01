@@ -3,10 +3,15 @@
 //! Chaque carte T3xx ajoute ses modules ci-dessous.
 #![forbid(unsafe_code)]
 
+pub mod addressing;
 pub mod bus;
+pub mod exec;
+pub mod ops_load;
 pub mod regs;
 #[rustfmt::skip]
 pub mod tables;
+mod testutil;
 
 pub use bus::{Bus, McuBus};
+pub use exec::{fetch16, fetch8, pull16, pull8, push16, push8, read16, reset, step, write16};
 pub use regs::{Core, Wait};
