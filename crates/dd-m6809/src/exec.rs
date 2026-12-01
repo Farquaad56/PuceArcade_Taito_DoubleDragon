@@ -39,9 +39,9 @@ pub fn reset<B: crate::Bus>(c: &mut M6809, bus: &mut B) {
 }
 
 pub fn step<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u32 {
-    // Handle wait state (SYNC/CWAI) - not implemented yet in this card
-    if c.wait != crate::regs::Wait::None {
-        return 1;
+    // Check for pending interrupts at start of each step
+    if let Some(cycles) = crate::interrupt::service(c, bus) {
+        return cycles;
     }
 
     let pc_at_opcode = c.pc;
@@ -83,9 +83,15 @@ pub fn step<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u32 {
     let mut cycles = base_cycles as u32;
 
     if page == 0 {
-        if let Some(extra) = crate::ops8::try_op(c, bus, 0, actual_op) {
+        if let Some(extra) = crate::interrupt::try_op(c, bus, page, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::ops8::try_op(c, bus, 0, actual_op) {
             cycles += extra;
         } else if let Some(extra) = crate::rmw::try_op(c, bus, 0, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::branch::try_op(c, bus, page, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::stack::try_op(c, bus, page, actual_op) {
             cycles += extra;
         } else if let Some(extra) = crate::ops16::try_op(c, bus, 0, actual_op) {
             cycles += extra;
@@ -100,8 +106,12 @@ pub fn step<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u32 {
             return 2;
         }
     } else {
-        // Page 2/3 (0x10/0x11 prefix) - only ops16 handles these
-        if let Some(extra) = crate::ops16::try_op(c, bus, page, actual_op) {
+        // Page 2/3 (0x10/0x11 prefix) - ops16 and branch handle these
+        if let Some(extra) = crate::interrupt::try_op(c, bus, page, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::branch::try_op(c, bus, page, actual_op) {
+            cycles += extra;
+        } else if let Some(extra) = crate::ops16::try_op(c, bus, page, actual_op) {
             cycles += extra;
         } else {
             // Not handled - treat as illegal (page 2/3 undefined opcodes)

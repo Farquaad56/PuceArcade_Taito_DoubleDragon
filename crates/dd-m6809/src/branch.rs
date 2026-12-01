@@ -1,6 +1,7 @@
 //! Branchements courts et longs, JSR, BSR, RTS.
 
 use crate::regs::{CC_C, CC_N, CC_V, CC_Z};
+use crate::stack::{pull16_s, push16_s};
 use crate::M6809;
 
 /// Évalue la condition de branchement (nibble bas = code condition).
@@ -114,38 +115,6 @@ fn wrap_add_i8(pc: u16, offset: i8) -> u16 {
 
 fn wrap_add_i16(pc: u16, offset: i16) -> u16 {
     ((pc as i32) + (offset as i32)) as u16
-}
-
-/// Push 16-bit value onto S stack (low byte first, then high byte).
-pub fn push16_s<B: crate::Bus>(c: &mut M6809, bus: &mut B, val: u16) {
-    c.s -= 1;
-    bus.write(c.s, val as u8); // low byte first
-    c.s -= 1;
-    bus.write(c.s, (val >> 8) as u8); // high byte second
-}
-
-/// Pull 16-bit value from S stack.
-pub fn pull16_s<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u16 {
-    let hi = bus.read(c.s); // high byte at higher address
-    c.s += 1;
-    let lo = bus.read(c.s); // low byte at lower address
-    c.s += 1;
-    ((hi as u16) << 8) | (lo as u16)
-}
-
-/// Push 8-bit value onto S stack.
-#[allow(dead_code)]
-pub fn push8_s<B: crate::Bus>(c: &mut M6809, bus: &mut B, val: u8) {
-    c.s -= 1;
-    bus.write(c.s, val);
-}
-
-/// Pull 8-bit value from S stack.
-#[allow(dead_code)]
-pub fn pull8_s<B: crate::Bus>(c: &mut M6809, bus: &mut B) -> u8 {
-    let val = bus.read(c.s);
-    c.s += 1;
-    val
 }
 
 #[cfg(test)]

@@ -131,10 +131,7 @@ mod tests {
         assert_eq!(config.game, "ddragon");
         assert!(!config.allow_bad_crc);
         assert!(config.dips.is_empty());
-        assert_eq!(
-            config.mame,
-            Some(PathBuf::from("X:/Mame_0287/mame.exe"))
-        );
+        assert_eq!(config.mame, Some(PathBuf::from("X:/Mame_0287/mame.exe")));
     }
 
     #[test]
