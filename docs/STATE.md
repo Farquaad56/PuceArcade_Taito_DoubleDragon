@@ -51,3 +51,4 @@
 - T704 (terminée par Claude) : save_state/load_state (bincode, version+jeu+longueurs verifies), peek sans effet de bord, step_instruction; framebuffer sauve, audio et layer_mask non
 - T705 (terminée par Claude) : trace 256 + boot.rs ROM reelle OK 1200 trames sans faute (27 couleurs). Corrige: NMI MCU sans front (sched set_nmi), sprites lisaient gfx.tiles au lieu de gfx.sprites, couleur sprite modulo 8. Piege: decor BG encore brouille (voir T706)
 - T706 (terminée par Claude) : comparateur dd-testkit + test golden OK; captures MAME 120/300/600/900/1200. Tableau (trame/decalage/ratio): 120 -2 64.3%; 300 -2 74.7%; 600 -2 73.6%; 900 -2 74.0%; 1200 -1 79.4%. Ecarts a traiter en T900 (decor BG brouille)
+- T900 (terminée par Claude) : Cause: decode_tiles utilisait H=512 et 1024 bits/tuile au lieu de H=moitie de la region et 512 bits/tuile (spec 04). Apres correction: golden 120/300/600/900/1200 = 0 pixel d'ecart avec MAME

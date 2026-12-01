@@ -60,8 +60,8 @@ impl GfxSet {
 
     /// Décode les tuiles/sprites 16x16.
     fn decode_tiles(rom: &[u8], tile_count: usize) -> Vec<u8> {
-        let tile_bits = 1024; // 128 bytes per tile in bits (two halves of 512)
-        let h = tile_bits / 2; // H = half the tile size in bits = 512
+        let tile_bits = 512; // bits par tuile dans chaque moitié de la région
+        let h = rom.len() * 8 / 2; // H = moitié de la région en bits
 
         let mut pixels = vec![0u8; tile_count * 256];
 
@@ -211,6 +211,16 @@ mod tests {
         assert_eq!(pixels[16 + 15], 2, "pixel (15,1) should be 2");
     }
 
+    /// Plusieurs tuiles : tuile n lit à n*512 bits, moitié haute à H = bits de la région / 2 (spec 04).
+    #[test]
+    fn tuiles_multiples_h_est_la_moitie_de_la_region() {
+        let mut rom = vec![0u8; 256]; // 2 tuiles : H = 1024 bits
+        rom[192] = 0x80; // moitié haute (H = 1024 bits), tuile 1 : plan 0, pixel (3,0) => 8
+        rom[64] = 0x80; // tuile 1 (base 512 bits), plan 2 (offset 0+3) => 2
+        let px = GfxSet::decode_tiles(&rom, 2);
+        assert_eq!(px[3], 0, "tuile 0 vide");
+        assert_eq!(px[256 + 3], 10, "tuile 1 : plans 0 et 2");
+    }
     #[test]
     fn test_decode_sizes() {
         // Test that decoding produces the correct number of pixels
