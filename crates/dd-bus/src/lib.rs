@@ -3,5 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod hw;
+pub mod main_bus;
 
 pub use hw::{AdpcmChannel, Hw, SoundHw};
+pub use main_bus::MainBus;
