@@ -82,6 +82,10 @@ impl JammaBoard for DdBoard {
     fn load_state(&mut self, data: &[u8]) -> Result<(), String> {
         self.machine.load_state(data)
     }
+
+    fn debug(&mut self) -> Option<&mut dyn puce_jamma::debug::BoardDebug> {
+        Some(self)
+    }
 }
 
 #[cfg(test)]

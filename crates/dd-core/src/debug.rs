@@ -79,6 +79,117 @@ impl Machine {
         self.mcu.io.unknown_regs
     }
 
+    /// Registres d'un CPU (0 principal, 1 MCU, 2 son) : (pc, [(nom, valeur)]). Lecture seule.
+    pub fn cpu_regs(&self, cpu: usize) -> Option<(u16, Vec<(&'static str, u32)>)> {
+        let m6809 = |c: &dd_m6809::M6809| {
+            (
+                c.pc,
+                vec![
+                    ("A", u32::from(c.a)),
+                    ("B", u32::from(c.b)),
+                    ("DP", u32::from(c.dp)),
+                    ("CC", u32::from(c.cc)),
+                    ("X", u32::from(c.x)),
+                    ("Y", u32::from(c.y)),
+                    ("U", u32::from(c.u)),
+                    ("S", u32::from(c.s)),
+                ],
+            )
+        };
+        match cpu {
+            0 => Some(m6809(&self.main)),
+            1 => {
+                let c = &self.mcu.core;
+                Some((
+                    c.pc,
+                    vec![
+                        ("A", u32::from(c.a)),
+                        ("B", u32::from(c.b)),
+                        ("CC", u32::from(c.cc)),
+                        ("X", u32::from(c.x)),
+                        ("S", u32::from(c.s)),
+                    ],
+                ))
+            }
+            2 => Some(m6809(&self.sound)),
+            _ => None,
+        }
+    }
+
+    /// Couleur i (0..512) de la palette en 0x00RRGGBB.
+    pub fn palette_rgb(&self, i: usize) -> u32 {
+        let v = dd_gfx::view::LineView {
+            palette: &self.hw.palette,
+            palette_ext: &self.hw.palette_ext,
+            fg_ram: &[],
+            bg_ram: &[],
+            sprite_ram: &[],
+            scroll_x: 0,
+            scroll_y: 0,
+            flip_screen: false,
+        };
+        dd_gfx::palette::color(&v, i)
+    }
+
+    /// Groupes de registres matériels pour le débogueur : (groupe, [(nom, valeur)]).
+    pub fn hw_registers(&self) -> Vec<(&'static str, Vec<(&'static str, String)>)> {
+        let yn = |b: bool| if b { "oui" } else { "non" }.to_string();
+        let hw = &self.hw;
+        let adpcm = |i: usize| {
+            let a = &self.snd.adpcm[i];
+            format!(
+                "pos {:04X} fin {:04X} {}",
+                a.pos,
+                a.end,
+                if a.idle { "arrêté" } else { "joue" }
+            )
+        };
+        vec![
+            (
+                "Vidéo",
+                vec![
+                    (
+                        "Défilement X",
+                        format!(
+                            "{:03X}",
+                            u16::from(hw.scroll_x_hi) << 8 | u16::from(hw.scroll_x_lo)
+                        ),
+                    ),
+                    (
+                        "Défilement Y",
+                        format!(
+                            "{:03X}",
+                            u16::from(hw.scroll_y_hi) << 8 | u16::from(hw.scroll_y_lo)
+                        ),
+                    ),
+                    ("Écran retourné", yn(hw.flip_screen)),
+                    ("Banque ROM", hw.rom_bank.to_string()),
+                ],
+            ),
+            (
+                "MCU",
+                vec![
+                    ("Reset", yn(hw.sub_reset)),
+                    ("Halt", yn(hw.sub_halt)),
+                    ("Port 6", format!("{:02X}", hw.sub_port6)),
+                    ("NMI MCU", yn(hw.sub_nmi)),
+                    ("NMI principal", yn(hw.main_nmi)),
+                    ("FIRQ principal", yn(hw.main_firq)),
+                    ("IRQ principal", yn(hw.main_irq)),
+                ],
+            ),
+            (
+                "Son",
+                vec![
+                    ("Latch", format!("{:02X}", hw.sound_latch)),
+                    ("IRQ en attente", yn(hw.sound_pending)),
+                    ("ADPCM 1", adpcm(0)),
+                    ("ADPCM 2", adpcm(1)),
+                ],
+            ),
+        ]
+    }
+
     /// Masque des couches affichées (LAYER_BG, LAYER_SPRITES, LAYER_FG).
     pub fn set_layer_mask(&mut self, mask: u32) {
         self.layer_mask = mask;

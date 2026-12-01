@@ -55,3 +55,4 @@
 - T800 (terminée par Claude) : map_inputs et board_info (dd-gui), tests exacts de la carte
 - T801 (terminée par Claude) : DdBoard (JammaBoard): cycle de vie, video, audio, entrees, DIP, etats; accesseur Machine::inputs
 - T802 (terminée par Claude) : DdDriver (13 sets, 8 pris en charge) + main.rs. Essai: dd-gui.exe release demarre, fenetre 'PuceArcade Double Dragon', filtres GPU Vulkan OK, vivant 8 s (affichage non verifie visuellement)
+- T803 (terminée par Claude) : BoardDebug: 3 CPU, peek sans effet de bord, pas a pas, groupes Video/MCU/Son, palette 256x128, couches. Accesseurs lecture seule dans dd-core (cpu_regs, palette_rgb, hw_registers)
