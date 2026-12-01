@@ -19,6 +19,7 @@ pub mod regs;
 #[rustfmt::skip]
 pub mod tables;
 mod testutil;
+pub mod timer;
 
 pub use bus::{Bus, McuBus};
 pub use exec::{fetch16, fetch8, pull16, pull8, push16, push8, read16, reset, step, write16};

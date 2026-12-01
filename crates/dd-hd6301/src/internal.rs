@@ -3,6 +3,7 @@
 
 use crate::bus::{Bus, McuBus};
 use crate::regs::Core;
+use crate::timer::Timer;
 use serde::{Deserialize, Serialize};
 
 /// Mémoire et registres internes du microcontrôleur.
@@ -18,6 +19,8 @@ pub struct Internal {
     pub p6_data: u8,
     /// Bits posés au premier accès à chaque registre inconnu (bit n = registre n).
     pub unknown_regs: u64,
+    /// Timer 1.
+    pub timer: Timer,
 }
 
 impl Internal {
@@ -28,6 +31,7 @@ impl Internal {
             ddr6: 0,
             p6_data: 0,
             unknown_regs: 0,
+            timer: Timer::new(),
         }
     }
 
@@ -81,7 +85,10 @@ impl<B: McuBus> Mcu<B> {
             rom: &self.rom,
             ext: &mut self.ext,
         };
-        crate::exec::step(&mut self.core, &mut view)
+        let cycles = crate::exec::step(&mut self.core, &mut view);
+        // Avancer le timer de 1 par cycle E (après chaque step).
+        self.internal.timer.advance(cycles);
+        cycles
     }
 
     /// Accès direct à la RAM interne (pour les tests).
@@ -121,6 +128,10 @@ impl<B: McuBus> Bus for View<'_, B> {
                     // P6 : lecture = donnée | !DDR (entrées à 1)
                     let ddr = self.io.ddr6;
                     return (self.io.p6_data & ddr) | (!ddr);
+                }
+                // Timer registers: TCSR(08), FRC(09/0A), OCR(0B/0C)
+                if (0x08..=0x0C).contains(&reg) {
+                    return self.io.timer.read(reg as u8);
                 }
                 // Autres registres : mémoire simple, noter l'accès inconnu
                 if reg < 64 {
@@ -168,6 +179,11 @@ impl<B: McuBus> Bus for View<'_, B> {
                     self.ext.port6_out(self.io.port6_pins());
                     return;
                 }
+                // Timer registers: TCSR(08), FRC(09/0A), OCR(0B/0C)
+                if (0x08..=0x0C).contains(&reg) {
+                    self.io.timer.write(reg as u8, data);
+                    return;
+                }
                 // Autres registres : mémoire simple, noter l'accès inconnu
                 if reg < 64 {
                     self.io.unknown_regs |= 1 << reg;
@@ -186,6 +202,10 @@ impl<B: McuBus> Bus for View<'_, B> {
             // ROM interne (0xC000-0xFFFF) : écriture ignorée
             0xC000..=0xFFFF => {}
         }
+    }
+
+    fn internal_irq(&mut self) -> Option<u16> {
+        self.io.timer.irq()
     }
 }
 
