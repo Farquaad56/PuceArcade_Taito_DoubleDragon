@@ -21,12 +21,14 @@ impl Machine {
             };
             let t_sound = self.t_sound;
 
-            // 2. Si un événement est à un instant <= t : le traiter, recommencer
+            // 2. Si un événement est à un instant <= end ET <= la plus petite horloge CPU : le traiter
             let next_event = std::cmp::min(self.next_line, self.next_vck);
-            if next_event <= std::cmp::min(t_main, std::cmp::min(t_sub, t_sound)) {
+            if next_event <= end
+                && next_event <= std::cmp::min(t_main, std::cmp::min(t_sub, t_sound))
+            {
                 // Traiter l'événement (ligne avant VCK à instant égal)
                 if self.next_line <= self.next_vck {
-                    let line = (self.next_line / clock::LINE) as u32;
+                    let line = ((self.next_line / clock::LINE) % clock::LINES_PER_FRAME) as u32;
                     self.line_event(line);
                     self.next_line += clock::LINE;
                 } else {
@@ -95,18 +97,16 @@ impl Machine {
                 self.t_sound += (cycles as u64) * clock::SOUND_CYCLE;
             }
 
-            // Arrêt si tous les CPU actifs ont atteint end
+            // Arrêt si tous les CPU actifs ont atteint end ET aucun événement en attente <= end
             let main_done = self.t_main >= end;
             let sub_done = self.hw.sub_suspended() || self.t_sub >= end;
             let sound_done = self.t_sound >= end;
-            if main_done && sub_done && sound_done {
+            let no_pending_events = next_event > end;
+            if main_done && sub_done && sound_done && no_pending_events {
                 break;
             }
         }
     }
-
-    /// Événement de ligne (appelé par run_until). Vide pour l'instant (T702).
-    pub(crate) fn line_event(&mut self, _line: u32) {}
 
     /// Événement VCK des MSM5205 (appelé par run_until). Vide pour l'instant (T703).
     pub(crate) fn vck_event(&mut self, _t: clock::Tick) {}

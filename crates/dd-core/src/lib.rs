@@ -4,11 +4,15 @@
 pub mod machine;
 mod sched;
 pub mod testutil;
+mod video_events;
 
 #[cfg(test)]
 mod tests_t700;
 
 #[cfg(test)]
 mod tests_t701;
+
+#[cfg(test)]
+mod tests_t702;
 
 pub use machine::Machine;
