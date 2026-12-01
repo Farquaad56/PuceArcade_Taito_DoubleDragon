@@ -4,8 +4,10 @@
 #![forbid(unsafe_code)]
 
 pub mod addressing;
+pub mod alu;
 pub mod bus;
 pub mod exec;
+pub mod ops_alu;
 pub mod ops_load;
 pub mod regs;
 #[rustfmt::skip]

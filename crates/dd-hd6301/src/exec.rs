@@ -81,6 +81,9 @@ pub fn step<B: Bus>(c: &mut Core, bus: &mut B) -> u32 {
     let base_cycles = tables::CYCLES[op as usize];
 
     // Try to execute the instruction through module dispatchers
+    if crate::ops_alu::try_op(c, bus, op) {
+        return base_cycles as u32;
+    }
     if crate::ops_load::try_op(c, bus, op) {
         return base_cycles as u32;
     }
