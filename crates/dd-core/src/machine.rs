@@ -236,6 +236,11 @@ impl Machine {
         self.hw.inputs = p;
     }
 
+    /// Ports d'entrée actuels (lecture seule, pour les tests et le débogage).
+    pub fn inputs(&self) -> InputPorts {
+        self.hw.inputs
+    }
+
     /// Définit les DIP switches.
     pub fn set_dips(&mut self, d: Dips) {
         self.hw.dips = d;
