@@ -441,6 +441,31 @@ mod tests {
         assert_ne!(out[148], 0);
     }
 
+    #[test]
+    fn test_sprite_high_code_uses_sprites_not_tiles() {
+        // Sprite with code >= 2048 must index gfx.sprites (not gfx.tiles).
+        // gfx.tiles has only 2048 tiles; a high sprite code would panic on
+        // out-of-bounds if the wrong array is used.
+        let mut sprite_ram = vec![0u8; 256];
+        sprite_ram[0] = 100;
+        sprite_ram[1] = 0x80;
+        // code = 3000 (>= 2048) -> must use gfx.sprites
+        sprite_ram[2] = ((3000 >> 8) & 0x0F) as u8;
+        sprite_ram[3] = (3000 & 0xFF) as u8;
+        sprite_ram[4] = 100;
+
+        let v = make_view(&sprite_ram, false);
+        let mut gfx = make_gfx();
+        // Set a pen in the sprites array at tile 3000
+        gfx.sprites[3000 * 256 + 8 * 16 + 8] = 1;
+
+        let mut out = vec![0u32; 256];
+        sprite_line(&gfx, &v, 140, &mut out);
+
+        // Pixel at x=148 should be non-zero (pen drawn from sprites array)
+        assert_ne!(out[148], 0);
+    }
+
     /// La couleur de sprite (0..15) est prise modulo 8 : 8 donne la palette 0 (spec 04).
     #[test]
     fn couleur_de_sprite_modulo_8() {
