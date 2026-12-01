@@ -1,6 +1,7 @@
 //! Bus principal (CPU m6809). spec: docs/spec/01-memory-map-main.md
 
 use crate::hw::Hw;
+use crate::main_io::{ack, read_port, write_bankswitch, write_scroll_lo};
 use dd_m6809::Bus;
 
 pub struct MainBus<'a> {
@@ -31,7 +32,9 @@ impl Bus for MainBus<'_> {
             }
             0x2800..=0x2FFF => self.hw.sprite_ram[(addr - 0x2800) as usize],
             0x3000..=0x37FF => self.hw.bg_ram[(addr - 0x3000) as usize],
-            0x380B..=0x380F => 0xFF, // ack with data
+            0x3800..=0x3804 => read_port(addr, self.hw),
+            0x3805..=0x3807 => 0x00, // unmapped
+            0x380B..=0x380F => ack(addr, 0xFF, self.hw),
             0x4000..=0x7FFF => {
                 let offset = (self.hw.rom_bank as usize) * 0x4000 + ((addr - 0x4000) as usize);
                 self.rom[0x10000 + offset]
@@ -57,8 +60,12 @@ impl Bus for MainBus<'_> {
             }
             0x2800..=0x2FFF => self.hw.sprite_ram[(addr - 0x2800) as usize] = data,
             0x3000..=0x37FF => self.hw.bg_ram[(addr - 0x3000) as usize] = data,
-            0x380B..=0x380F => {} // ack write (data ignored for now)
-            _ => {}               // unmapped / I/O not yet implemented / ROM writes ignored
+            0x3808 => write_bankswitch(data, self.hw),
+            0x3809 | 0x380A => write_scroll_lo(addr, data, self.hw),
+            0x380B..=0x380F => {
+                ack(addr, data, self.hw);
+            }
+            _ => {} // unmapped / I/O not yet implemented / ROM writes ignored
         }
     }
 }

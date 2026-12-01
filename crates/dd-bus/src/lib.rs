@@ -4,6 +4,7 @@
 
 pub mod hw;
 pub mod main_bus;
+pub mod main_io;
 
 pub use hw::{AdpcmChannel, Hw, SoundHw};
 pub use main_bus::MainBus;
