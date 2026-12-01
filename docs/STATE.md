@@ -56,3 +56,4 @@
 - T801 (terminée par Claude) : DdBoard (JammaBoard): cycle de vie, video, audio, entrees, DIP, etats; accesseur Machine::inputs
 - T802 (terminée par Claude) : DdDriver (13 sets, 8 pris en charge) + main.rs. Essai: dd-gui.exe release demarre, fenetre 'PuceArcade Double Dragon', filtres GPU Vulkan OK, vivant 8 s (affichage non verifie visuellement)
 - T803 (terminée par Claude) : BoardDebug: 3 CPU, peek sans effet de bord, pas a pas, groupes Video/MCU/Son, palette 256x128, couches. Accesseurs lecture seule dans dd-core (cpu_regs, palette_rgb, hw_registers)
+- T901 (terminée par Claude) : perf.rs: 1,38 ms/trame (cible 4), 0 echantillon sature, saves/audio.wav ecrit (ecoute a faire), PERF.md
