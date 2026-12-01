@@ -2,9 +2,13 @@
 #![forbid(unsafe_code)]
 
 pub mod machine;
+mod sched;
 pub mod testutil;
 
 #[cfg(test)]
 mod tests_t700;
+
+#[cfg(test)]
+mod tests_t701;
 
 pub use machine::Machine;

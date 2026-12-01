@@ -52,7 +52,7 @@ pub struct Mcu<B: McuBus> {
     pub core: Core,
     internal: Internal,
     rom: Vec<u8>,
-    ext: B,
+    pub ext: B,
 }
 
 impl<B: McuBus> Mcu<B> {

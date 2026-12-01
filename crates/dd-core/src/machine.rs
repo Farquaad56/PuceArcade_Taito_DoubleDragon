@@ -24,7 +24,7 @@ impl Mcu {
     }
 
     /// Reset via un bus temporaire qui route vers la mémoire interne et l'externe.
-    fn reset_with_bus<B: dd_hd6301::bus::McuBus>(&mut self, rom: &[u8], ext: &mut B) {
+    pub(crate) fn reset_with_bus<B: dd_hd6301::bus::McuBus>(&mut self, rom: &[u8], ext: &mut B) {
         // Créer une vue temporaire qui implémente Bus pour le cœur d'exécution
         let mut view = McuView {
             io: &mut self.io,
@@ -36,10 +36,10 @@ impl Mcu {
 }
 
 /// Vue privée du bus pour le reset/step du MCU.
-struct McuView<'a, B: dd_hd6301::bus::McuBus> {
-    io: &'a mut Internal,
-    rom: &'a [u8],
-    ext: &'a mut B,
+pub(crate) struct McuView<'a, B: dd_hd6301::bus::McuBus> {
+    pub(crate) io: &'a mut Internal,
+    pub(crate) rom: &'a [u8],
+    pub(crate) ext: &'a mut B,
 }
 
 impl<B: dd_hd6301::bus::McuBus> dd_hd6301::bus::Bus for McuView<'_, B> {
@@ -146,6 +146,8 @@ pub struct Machine {
     pub(crate) audio: Vec<f32>,
     #[allow(dead_code)] // utilisé par T701-T706 (masque de couches)
     pub(crate) layer_mask: u32,
+    /// État précédent de sub_reset pour détecter la transition vrai->faux (T701).
+    pub(crate) prev_sub_reset: bool,
 }
 
 impl Machine {
@@ -169,6 +171,7 @@ impl Machine {
             frames: 0,
             audio: Vec::new(),
             layer_mask: dd_gfx::view::LAYER_ALL,
+            prev_sub_reset: false,
         };
         m.reset();
         m
@@ -206,6 +209,7 @@ impl Machine {
         self.next_line = 0;
         self.next_vck = clock::MSM_VCK;
         self.frames = 0;
+        self.prev_sub_reset = false;
     }
 
     /// Nombre de frames exécutées.
