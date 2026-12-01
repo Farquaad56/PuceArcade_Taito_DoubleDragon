@@ -2,5 +2,6 @@
 #![forbid(unsafe_code)]
 
 pub mod board;
+pub mod driver;
 pub mod info;
 pub mod inputs;

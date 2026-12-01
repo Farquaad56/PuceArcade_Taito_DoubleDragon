@@ -54,3 +54,4 @@
 - T900 (terminée par Claude) : Cause: decode_tiles utilisait H=512 et 1024 bits/tuile au lieu de H=moitie de la region et 512 bits/tuile (spec 04). Apres correction: golden 120/300/600/900/1200 = 0 pixel d'ecart avec MAME
 - T800 (terminée par Claude) : map_inputs et board_info (dd-gui), tests exacts de la carte
 - T801 (terminée par Claude) : DdBoard (JammaBoard): cycle de vie, video, audio, entrees, DIP, etats; accesseur Machine::inputs
+- T802 (terminée par Claude) : DdDriver (13 sets, 8 pris en charge) + main.rs. Essai: dd-gui.exe release demarre, fenetre 'PuceArcade Double Dragon', filtres GPU Vulkan OK, vivant 8 s (affichage non verifie visuellement)

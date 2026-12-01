@@ -1,4 +1,43 @@
-//! Programme dd-gui (carte T802).
-fn main() {
-    eprintln!("dd-gui : pas encore branché (carte T802)");
+//! dd-gui : PuceArcade Double Dragon sur le frontal JAMMA (carte T802).
+#![forbid(unsafe_code)]
+
+use std::path::Path;
+use std::process::ExitCode;
+
+use dd_cart::config::Config;
+use dd_gui::driver::DdDriver;
+use puce_jamma_gui::about::About;
+use puce_jamma_gui::AppOptions;
+
+/// Nom affiché dans la fenêtre et dans « À propos ».
+const NAME: &str = "PuceArcade Double Dragon";
+
+fn main() -> ExitCode {
+    let cfg = match Config::load(Path::new(Config::DEFAULT_PATH)) {
+        Ok(cfg) => cfg,
+        Err(e) => {
+            eprintln!("Configuration illisible ({}) : {e}", Config::DEFAULT_PATH);
+            eprintln!("Copier dd.example.toml en dd.toml et y indiquer le dossier des ROM.");
+            return ExitCode::FAILURE;
+        }
+    };
+    let opts = AppOptions {
+        window_title: NAME.into(),
+        config_dir: ".".into(),
+        bezels_dir: Some("bezels".into()),
+        about: Some(About {
+            name: NAME.into(),
+            version: env!("CARGO_PKG_VERSION").into(),
+            text: "Projet d'émulateur en Rust Par Le Garrec Sebastien".into(),
+            license_name: "PuceArcade — usage non commercial, tous droits réservés".into(),
+            license_text: include_str!("../../../LICENSE").into(),
+        }),
+    };
+    match puce_jamma_gui::run(Box::new(DdDriver::new(cfg)), opts) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Erreur du frontal : {e}");
+            ExitCode::FAILURE
+        }
+    }
 }
