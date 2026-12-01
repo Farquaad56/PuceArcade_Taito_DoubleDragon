@@ -182,7 +182,7 @@ pub fn sprite_line(gfx: &GfxSet, v: &LineView<'_>, y: usize, out: &mut [u32]) {
 
                         let src_col = if tile.flip_x { 15 - tx } else { tx };
 
-                        // Lecture du pen dans la tuile décodée
+                        // Lecture du pen dans la tuile sprite décodée
                         let code_idx = (tile.code % 4096) as usize;
                         let pen =
                             gfx.sprites[code_idx * 256 + src_row as usize * 16 + src_col as usize];
