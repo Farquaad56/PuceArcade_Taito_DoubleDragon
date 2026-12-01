@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 pub mod decode;
+pub mod line;
 pub mod palette;
 pub mod sprites;
 pub mod tilemap;
