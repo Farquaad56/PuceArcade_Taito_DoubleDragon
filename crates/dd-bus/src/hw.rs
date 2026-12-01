@@ -115,11 +115,12 @@ impl Default for AdpcmChannel {
 }
 
 /// Carte son. Le YM2151 est ajouté par la carte T504 (champ `ym`).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct SoundHw {
     pub ram: Vec<u8>,
     pub msm: [Msm5205; 2],
     pub adpcm: [AdpcmChannel; 2],
+    pub ym: dd_ym2151::clocked::ClockedYm2151,
 }
 
 impl SoundHw {
@@ -128,6 +129,7 @@ impl SoundHw {
             ram: vec![0; SOUND_RAM],
             msm: Default::default(),
             adpcm: Default::default(),
+            ym: dd_ym2151::clocked::ClockedYm2151::new(),
         }
     }
 }
