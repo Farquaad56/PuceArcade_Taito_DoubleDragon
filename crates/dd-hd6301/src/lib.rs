@@ -8,6 +8,7 @@ pub mod alu;
 pub mod bus;
 pub mod exec;
 pub mod flow;
+pub mod internal;
 pub mod interrupt;
 pub mod ops_alu;
 pub mod ops_bit;
